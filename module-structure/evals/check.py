@@ -7,6 +7,8 @@ from pathlib import Path
 
 def check(cases, observations=None):
     errors = []
+    if not cases:
+        errors.append('Empty case dataset')
     ids = [c['id'] for c in cases]
     if len(ids) != len(set(ids)):
         errors.append('Duplicate case IDs')
@@ -26,6 +28,8 @@ def check(cases, observations=None):
         if path is not None and (path[0] if path else 'none') != c['route']:
             errors.append(f"{c['id']}: path conflicts with initial route")
     if observations is not None:
+        if not observations:
+            errors.append('Empty observations')
         observed_ids = [r['id'] for r in observations]
         if len(observed_ids) != len(set(observed_ids)):
             errors.append('Duplicate observation IDs')
