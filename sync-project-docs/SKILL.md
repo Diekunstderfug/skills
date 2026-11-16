@@ -19,19 +19,23 @@ Three-phase loop: **Discover → Verify → Update**. Two entry points: **commit
 | Trigger | Mode | Example |
 |---------|------|---------|
 | About to commit structural changes | commit-driven | File added/removed/renamed, endpoints changed, new services, dependency direction changed, new DB tables |
-| User says "update docs" / "sync docs" / "提交" | commit-driven | Check last commit's diff |
+| User says "update docs" / "sync docs" / "提交" | commit-driven or concept-driven | Resolve the current change set or requested module; read its current implementation |
 | Concept renamed or metric changed | concept-driven | API name changed, threshold updated, module repurposed |
 | Consistency check needed | concept-driven | "文档一致性", "sync documentation" |
 | Pure bugfix, typo, comment-only | **Skip** | No structural impact |
 
 ## Phase 1 — Discover
 
-Don't assume which docs exist. Scan every time.
+Establish the documentation inventory once per task; reuse it and prior checks while their inputs remain unchanged.
 
 ### Step 1: Find All Documentation
 
+Start at the resolved project root and discover documentation at every depth. Follow the project's file-discovery rules: prefer the Git file inventory (`git ls-files --cached --others --exclude-standard`) or `rg --files --hidden` with documentation filters. In Git repositories, include tracked documents even if ignore rules match them, plus relevant non-ignored untracked documents. Exclude dependency and generated trees; classify historical and external reference material separately rather than treating it as current project guidance.
+
+Keep a complete inventory of current `AGENTS.md` files, including deeply nested packages. A depth limit must never determine which package rules get maintained. If preferred discovery tools are unavailable, use this unrestricted-depth fallback:
+
 ```bash
-find . -maxdepth 4 -type f \( -name "AGENTS.md" -o -name "CLAUDE.md" -o -name "GEMINI.md" -o -name "README.md" -o -name "ARCHITECTURE.md" -o -name "*.drawio" -o -name "*.puml" -o -name "*mermaid*" -o -name "*diagram*" -o -name "RELEASE_NOTES*" -o -name "CHANGELOG*" -o -name "CHANGE_LOG*" \) \
+find . -type f \( -name "AGENTS.md" -o -name "CLAUDE.md" -o -name "GEMINI.md" -o -name "README.md" -o -name "ARCHITECTURE.md" -o -name "*.drawio" -o -name "*.puml" -o -name "*mermaid*" -o -name "*diagram*" -o -name "RELEASE_NOTES*" -o -name "CHANGELOG*" -o -name "CHANGE_LOG*" \) \
   ! -path "*/node_modules/*" ! -path "*/.git/*" ! -path "*/.venv/*" | sort
 ```
 
@@ -41,6 +45,8 @@ Also scan for other doc formats if the project uses them:
 find . -type f \( -name "*.rst" -o -name "*.adoc" -o -name "*.texi" -o -name "*.org" \) \
   ! -path "*/node_modules/*" ! -path "*/.git/*" ! -path "*/.venv/*" | sort
 ```
+
+Carry the current `AGENTS.md` inventory into the per-file coverage ledger in Step 8. Refresh it when documentation is added, removed or moved during the task.
 
 ### Step 2: Classify Dynamically
 
@@ -61,6 +67,8 @@ For each file found, assign a role based on **actual content and location**, not
 
 ### Step 2A: Audit the Root Documentation Surface
 
+Apply this check when creating or relocating documents, or changing root entry points or the documentation index; other changes follow the existing document ownership.
+
 Treat the repository root as a small public interface, not a storage location for every Markdown note.
 
 - Read the project-level `AGENTS.md` or equivalent and derive the allowed root-document set from its explicit conventions. Do not impose one universal filename list across repositories.
@@ -71,11 +79,18 @@ Treat the repository root as a small public interface, not a storage location fo
 
 ### Step 3: Determine Scope
 
-**Commit-driven** — map the diff to affected docs:
+Use changes to locate the modules to inspect, then reconcile their documentation against the current implementation. Existing documentation is a claim to verify, not a trusted baseline; correct older factual drift found in the selected modules as well as facts introduced by the latest diff.
 
-```bash
-git diff --name-only HEAD~1
-```
+**Resolve the entry scope:** reuse the user's requested scope and the active task. For uncommitted work, include staged and unstaged changes and relevant untracked files. For a commit, range, branch or PR, use the resolved revisions rather than assuming `HEAD~1`. For module or consistency requests, inspect the named area even without a code diff. Ask only when material scope information is still missing. Renames, moves and deletions include both the old and new owners and live references to the old location.
+
+**Read current modules and the complete instruction chain:**
+
+1. Map changed paths or concepts to the modules that own their behavior. Read root instructions and every applicable ancestor `AGENTS.md` through the nearest module rules; also identify relevant descendant rules from the complete inventory. Directory ancestry determines instruction inheritance. Code dependencies are a separate relationship used to expand the impact scope.
+2. Follow the project's code-location guidance. When `.codegraph/` exists, reach for an available CodeGraph MCP tool (such as `codegraph_explore`) or `codegraph explore` before grep or source-file reads to inspect responsibilities, public entry points, callers, dependencies and data flows. Without an index, skip CodeGraph. If tools are unavailable or an index is stale/incomplete, read the specific current files needed to fill the gaps and use the project's fallback tools; record unresolved relationships. Installing tools or initializing/rebuilding an index follows project authorization rules.
+3. Read the selected modules' current implementation and relevant callers, tests and configuration to establish their responsibilities, public contracts, dependency direction, data flow, persistence and failure behavior. Check the whole module `AGENTS.md` against that evidence, including unchanged factual descriptions. Report implementation violations of safety or accepted architectural rules separately; do not rewrite a hard rule merely to legitimize violating code.
+4. Expand to related modules when a shared contract, dependency, data flow or ownership change reaches them. A parent-rule change requires checking all inheriting descendant instruction files. Module-local changes require checking the nearest rules and every ancestor that describes the affected facts; update only documents whose claims or contracts need correction.
+
+Use this impact map to find additional projections, not as a substitute for reading the current module:
 
 | Code changed | Docs likely affected |
 |---|---|
@@ -84,18 +99,16 @@ git diff --name-only HEAD~1
 | Database / ORM models | ER diagram, data-layer docs |
 | Config / settings | CLAUDE.md / GEMINI.md facts, README setup section |
 | Composition root / DI | Architecture doc, diagrams |
-| New directory | Parent-level file tree listings |
+| New directory | Parent navigation or file trees that cover that area |
 | Schema / entity files | Data contract docs, architecture doc |
 
-**Concept-driven** — search all variants of the concept (proceed to Step 4).
+**Concept-driven** — search all variants of the concept in Step 4, then apply the same current-module and instruction-chain checks to the owners found. Search hits alone do not establish what the modules currently do.
 
-If the change affects many files, confirm with user:
-- "Found {n} docs mentioning this concept. Update all, or limit to specific categories?"
-- "These files appear auto-generated — edit them directly, or update their source?"
+The number of affected files alone does not require renewed approval. Continue work within the established scope. For generated documentation, use its known authoritative source when that work is authorized; otherwise report the artifact as excluded or the missing source decision as pending.
 
 ## Phase 2 — Verify
 
-Before changing anything, compare current state across all discovered documents.
+Compare current implementation and documents in the impact scope; inventory alone does not require reading unrelated documents.
 
 ### Step 4: Search All Variants (concept-driven mode)
 
@@ -113,13 +126,13 @@ Include:
 
 ### Step 5: Cross-Reference Check
 
-For each file in the hit list, verify:
+For each document in the impact scope, verify:
 
 1. **Terminology** — same concept, same name across files?
-2. **Facts** — do numbers, dates, paths, commands match?
+2. **Facts** — do claims, examples, numbers, dates, paths and commands match current evidence?
 3. **References** — do file paths and cross-references still exist on disk?
 4. **Contradictions** — does one doc say X while another says Y about the same thing?
-5. **Completeness** — do counts (endpoints, services, modules) match `ls` / `grep` reality?
+5. **Completeness** — does current implementation reveal missing responsibilities, public contracts, boundaries or important flows that belong in this document? Assess coverage by its purpose and explicit promises: a complete API reference or inventory must be complete; an overview or navigation tree may be selective. Verify existing counts against the same defined set rather than adding counts or exhaustive private-file/helper lists by default.
 
 Output a verification report:
 
@@ -131,15 +144,13 @@ Output a verification report:
 ❓ 失效引用: {file}:{line} 引用了 {path}, 该路径不存在
 ```
 
-### Step 6: Present Findings — Confirmation Gate
+### Step 6: Present Findings — Resolve Open Decisions
 
-Show the verification report. Ask user to confirm:
-- Which inconsistencies to fix
-- How to resolve contradictions
-- Which references to update vs remove
-- Any files to exclude
+Report the findings and continue factual corrections covered by the current or prior authorization. Reuse accepted scope and decisions; a review-only request remains report-only.
 
-**Do not start editing until the user confirms.**
+Ask only when a necessary decision remains unresolved: conflicting authoritative rules, a proposed contract change outside the accepted task, or work outside the authorized scope or protected-record permissions. Explain the evidence and concrete options. Do not ask again merely because verification finished or many files are affected.
+
+Complete independent authorized work while recording dependent items as pending. Apply no edit that depends on an unresolved decision, and do not claim the pending scope is complete.
 
 ## Phase 3 — Update
 
@@ -147,53 +158,16 @@ Show the verification report. Ask user to confirm:
 
 **Order:** high-visibility files first (agent configs, entry points), reference docs second, generated artifacts and history last.
 
-For each affected doc, apply doc-type-specific checks:
+Use Step 5's evidence to make the smallest correction or addition needed for each document's role:
 
-#### Agent Instruction Files (AGENTS.md / CLAUDE.md / GEMINI.md)
-
-Three major agent systems share overlapping instruction file conventions:
-
-| File | Agent System | Scope |
-|------|-------------|-------|
-| `CLAUDE.md` | Claude Code | Project instructions, key facts, commands |
-| `AGENTS.md` | Claude Code, OpenCode, Codex | Module knowledge, cascading per directory |
-| `GEMINI.md` | Gemini CLI | Project instructions |
-
-Check:
-- File tree / directory listing — lists all current files?
-- Quick-location table — references new modules/services?
-- Interface / endpoint counts — still accurate?
-- Dependency lists — still accurate?
-- **Update BOTH the changed module's doc AND its parent.**
-
-#### Architecture Doc
-
-Check:
-- Layer diagram / dependency table — current layers and allowed dependencies
-- Module descriptions — all modules listed with accurate responsibilities
-- Service descriptions — all services listed with accurate dependencies
-- Boundary / prohibition rules — still complete and correct
-
-#### Diagrams (mermaid / drawio / puml / excalidraw)
-
-Check:
-- Architecture diagrams — nodes for all components, edges for all dependencies
-- ER diagrams — all tables, new columns, changed relationships
-- Flow / sequence diagrams — new steps or changed sequences
-- **Always bump the "last updated" date in diagram headers**
-
-#### README
-
-Check:
-- Directory tree in overview — current
-- Feature list — includes new features
-- Setup / install instructions — still valid
-- Architecture summary — matches current state
-
-#### Changelog / Release Notes
-
-- Add entry for structural or user-visible changes
-- Date + concise description of what changed
+| Document | Coverage to maintain |
+|---|---|
+| Agent instructions (`AGENTS.md` / `CLAUDE.md` / `GEMINI.md`) | Calibrate the whole selected module document as established in Step 3; preserve inherited/local contracts and useful navigation. |
+| Architecture | Responsibilities, ownership, allowed dependencies, boundaries and important data flows at the stated architectural level. |
+| API / configuration reference | Public fields, options, defaults, behavior and failure contracts within its stated scope; update examples and migration guidance when affected. |
+| Diagrams | Components, relationships and steps needed to explain the stated layer or flow; ER diagrams cover their declared schema. Update an existing maintained date when the diagram changes. |
+| README | User-facing capabilities, setup, entry points and architecture summary; keep overview trees selective unless explicitly exhaustive. |
+| Changelog / release notes | Append structural or user-visible changes when authorized by the task or project rules; preserve historical entries. |
 
 #### Editing principles
 
@@ -209,25 +183,23 @@ Check:
 - `archive/`, `attic/`, `legacy/` — retained for provenance
 - Auto-generated output files (`output/`, `results/`) — edit the pipeline, not the artifact
 
-When verification finds inconsistencies in these files, **report them but do not fix them**. Mark as "skipped (historical)" or "skipped (auto-generated)" in the report.
+Report inconsistencies in these files and preserve protected content unless the specific edit is already explicitly authorized and consistent with project rules. Reuse that authorization rather than asking again. Mark untouched artifacts as "excluded (historical)" or "excluded (auto-generated)" with the reason; update an authorized generating source instead of editing its output.
 
 ### Step 8: Verify
 
-After updating, spot-check:
+Maintain a per-file coverage ledger for every current `AGENTS.md` in the discovery inventory and every other document in the affected scope. Each path has exactly one status:
 
-1. **File references exist** — extract file paths from docs, verify each exists on disk
-2. **Counts match reality** — endpoint counts, service counts, module counts match `ls` / `grep`
-3. **No orphan mentions** — docs don't reference deleted/renamed files
-4. **Diagram completeness** — every service/module in code has a corresponding diagram node
-5. **Old terms removed** — re-run grep from Step 4, confirm old terms only remain in exception zones
-6. **No collateral damage** — spot-check 3 changed files for unintended changes
-7. **Root surface is intentional** — root-level Markdown matches the project-defined allowlist
-8. **Topic docs are discoverable** — every maintained document under `docs/` is reachable from the documentation index
+- **Updated:** corrected and verified against current evidence.
+- **Checked unchanged:** relevant implementation and document claims were checked; no correction was needed.
+- **Not affected:** outside this task's impact scope, with the reason recorded; this is not a claim that its contents were verified.
+- **Excluded:** protected or explicitly excluded by the user, with the reason recorded.
+- **Pending:** unread, unverified, blocked by an open decision, or affected by an unsuccessful check.
 
-```bash
-# Verify old terms are gone (outside exception zones)
-grep -rn "old_term" --include="*.md" . | grep -v "archive/" | grep -v "CHANGELOG"
-```
+Reconcile the final discovery and impact sets with the ledger: no missing or duplicate paths, and added, removed or moved documents accounted for. Every edited document must have a corresponding updated entry. Evidence is required for updated/checked entries; reasons are required for not-affected/excluded entries. Derive report counts from this same ledger. Pending entries prevent a completion claim for their scope; report exclusions explicitly rather than implying whole-project correctness.
+
+Reuse Step 3–5 evidence whose inputs are unchanged; recheck edited claims and affected references, examples, counts and diagram coverage against the criteria already established there. Inspect every changed document's diff for unintended changes. For terminology changes, rerun Step 4's search outside protected exceptions; for creation or relocation, verify navigation and the applicable Step 2A conventions. Use available focused link, documentation-build or example checks when relevant to the change.
+
+An empty lookup, failed tool, missing file or unexecuted check is not evidence of success; resolve it against the expected scope or mark the entry pending.
 
 ### Step 9: Report
 
@@ -236,12 +208,13 @@ grep -rn "old_term" --include="*.md" . | grep -v "archive/" | grep -v "CHANGELOG
 - 触发模式: {commit-driven / concept-driven}
 - 变更类型: {what changed}
 - 扫描文件: {n} 个
+- 逐份覆盖: {file → updated / checked unchanged / not affected / excluded / pending; evidence or reason}
 - 涉及更新: {n} 个文件
   - 已编辑: {list}
   - 跳过(自动生成): {list}
   - 跳过(历史记录): {list}
   - 跳过(用户排除): {list}
-- 验证: {pass/fail — if fail, list remaining issues}
+- 验证: {pass / incomplete / fail — list pending files, open decisions and unsuccessful checks; state the completed scope}
 - 各关注点的规范文档: {which doc is now canonical for each concern}
 ```
 
@@ -253,16 +226,3 @@ If the project has a local `repo-docs` skill or project-level documentation conv
 - If the project says "root AGENTS.md stays under N lines", respect that limit
 - If the project has specific file naming or section ordering, match it
 - Always check `AGENTS.md` for project-specific documentation rules before editing
-
-## Red Flags — Check Before Declaring Done
-
-- File path in doc doesn't exist on disk
-- Number/metric in doc doesn't match actual value
-- Same concept described differently in two files
-- Doc says "current" or "latest" but the value has changed
-- File tree in docs shows a file that doesn't exist (or missing one that does)
-- Architecture doc mentions a module not in the codebase
-- Diagram missing a node for a component that exists
-- README setup commands fail when run fresh
-
-**Any of these = docs are misleading. Fix before moving on.**
