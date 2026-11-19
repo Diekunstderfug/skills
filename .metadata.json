@@ -210,6 +210,36 @@
         "references/trash.md": "sha256:fb94aa6b71d469fa8f6b5e728fcab531b6eb010a2092389b02eaaadf3ebc98cf",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       }
+    },
+    "writing/anti-defensive-writing": {
+      "source": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill/skills/anti-defensive-writing",
+      "type": "github-subdir",
+      "group": "writing",
+      "branch": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
+      "installed_at": "2026-11-19T12:16:13.197878163+08:00",
+      "repo_url": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git",
+      "subdir": "skills/anti-defensive-writing",
+      "version": "e65bd9d",
+      "tree_hash": "0e7623ff85f18dee835d0bffd87e6d5bad796b10",
+      "commit": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
+      "file_hashes": {
+        "SKILL.md": "sha256:6f072e66f6adf813bc1b4291754f2bc07ed4e65a398359844e97bfa215a1c28e"
+      }
+    },
+    "writing/anti-defensive-writing-en": {
+      "source": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill/skills/anti-defensive-writing-en",
+      "type": "github-subdir",
+      "group": "writing",
+      "branch": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
+      "installed_at": "2026-11-19T12:16:13.450578787+08:00",
+      "repo_url": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git",
+      "subdir": "skills/anti-defensive-writing-en",
+      "version": "e65bd9d",
+      "tree_hash": "e745cbf6996fb6c0df31984b7291edaf62b3313a",
+      "commit": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
+      "file_hashes": {
+        "SKILL.md": "sha256:49705a92677d06b1be9f78be5be4f966b1d30c4ed72a3b97c86a973d06683b9b"
+      }
     }
   }
 }

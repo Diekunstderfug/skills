@@ -9,6 +9,7 @@
 - `development/`：`cohesion-locality`、`modularity-review`、`module-structure`、`sync-project-docs`
 - `research/`：`gse-data`、`tcga-gdc-data`、`systematic-search-strategy`、`paper-lookup`、`literature-review`、`scientific-visualization`、`figure-review`、`research-project-rules`、`same-method-new-cohort`、`research-log-maintainer`、`parallel-bioinformatics-development`
 - `documents/`：`docx`、`pdf`
+- `writing/` 收录 `anti-defensive-writing`（中文）和 `anti-defensive-writing-en`（英文），附[上游 MIT 许可证](writing/LICENSE.anti-defensive-writing)。
 - `knowledge/`：`wiki-maintenance`、`youdaonote-llm-wiki`
 - `tooling/`：`find-skills`、`skillshare`
 
