@@ -6,7 +6,7 @@
 
 按用途分类存放；具体调用由客户端根据任务和技能描述选择。各客户端的分发范围遵循 Skillshare targets 配置，技能自身的工具适用范围保持不变。
 
-- `development/`：`cohesion-locality`、`modularity-review`、`module-structure`、`sync-project-docs`
+- `development/`：`cohesion-locality`、`modularity-review`、`module-structure`、`sync-project-docs`、[repo-atlas](development/repo-atlas/SKILL.md)
 - `research/`：`gse-data`、`tcga-gdc-data`、`systematic-search-strategy`、`paper-lookup`、`literature-review`、`scientific-visualization`、`figure-review`、`research-project-rules`、`same-method-new-cohort`、`research-log-maintainer`、`parallel-bioinformatics-development`
 - `documents/`：`docx`、`pdf`
 - `writing/` 收录 `anti-defensive-writing`（中文）和 `anti-defensive-writing-en`（英文），附[上游 MIT 许可证](writing/LICENSE.anti-defensive-writing)。
