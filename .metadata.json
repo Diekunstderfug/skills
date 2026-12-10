@@ -1,23 +1,25 @@
 {
   "version": 1,
   "entries": {
-    "_vendor/docx": {
+    "documents/docx": {
       "source": "https://github.com/anthropics/skills.git/skills/docx",
       "type": "github-subdir",
-      "group": "_vendor",
-      "installed_at": "2026-11-16T17:10:16.940776538+08:00",
+      "group": "documents",
+      "installed_at": "2026-12-05T02:23:01.408180888+08:00",
       "repo_url": "https://github.com/anthropics/skills.git",
       "subdir": "skills/docx",
-      "version": "1780c5e",
-      "tree_hash": "84c456b5e9fd63d1f9dd54ca504f9b0f18b0e8cb",
-      "commit": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+      "version": "c82f95b",
+      "tree_hash": "1ee48004300dcd1b30aa2aec2246c0b4f54c5f89",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "file_hashes": {
         "LICENSE.txt": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
-        "SKILL.md": "sha256:e094096faf2861e4dbed2dd4ba1960dbc1a137f8a71403b22bf1e4df41b31051",
+        "SKILL.md": "sha256:895d5aa6c4cd98e4aed4c995d846f056f3549086e79bcd6617afea6014f82288",
         "scripts/__init__.py": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
         "scripts/accept_changes.py": "sha256:0c991d2bc7304a1248e9f3bf9b1498f0b6e76641fc457e7cbd73c99b4eef3a74",
         "scripts/comment.py": "sha256:37d116e5f56bb142b208c6c6a4bbcf960495abf470ddb7c6675ccfac864ba3d7",
         "scripts/merge_runs.py": "sha256:3ab367fd7fba4647943d0aa5e65203b15458551410f5ffc821d902616a4b9f40",
+        "scripts/office/soffice.py": "sha256:bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7",
+        "scripts/office/validate.py": "sha256:8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313",
         "scripts/office/helpers/__init__.py": "sha256:5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b",
         "scripts/office/helpers/pptx_chart.py": "sha256:aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda",
         "scripts/office/helpers/pptx_slide.py": "sha256:06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d",
@@ -61,8 +63,6 @@
         "scripts/office/schemas/microsoft/wml-cid-2016.xsd": "sha256:127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d",
         "scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd": "sha256:842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604",
         "scripts/office/schemas/microsoft/wml-symex-2015.xsd": "sha256:16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b",
-        "scripts/office/soffice.py": "sha256:c1b83a67bf7e784ce6255d7b3a58999445f3dad19809845821f1293ab4cbf43e",
-        "scripts/office/validate.py": "sha256:21d48e4e86df93e889a01e7d03e7ca63816da3278c9cc4353b89d43246e02364",
         "scripts/office/validators/__init__.py": "sha256:83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987",
         "scripts/office/validators/base.py": "sha256:6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b",
         "scripts/office/validators/docx.py": "sha256:7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2",
@@ -75,10 +75,10 @@
         "scripts/templates/people.xml": "sha256:056f63aa1197fd8c9dda980c9f1b9ff016fd5fa4a462df8aec5f384f39d23e37"
       }
     },
-    "_vendor/pdf": {
+    "documents/pdf": {
       "source": "https://github.com/anthropics/skills.git/skills/pdf",
       "type": "github-subdir",
-      "group": "_vendor",
+      "group": "documents",
       "installed_at": "2026-11-16T17:10:17.013215841+08:00",
       "repo_url": "https://github.com/anthropics/skills.git",
       "subdir": "skills/pdf",
@@ -100,123 +100,18 @@
         "scripts/fill_pdf_form_with_annotations.py": "sha256:8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd"
       }
     },
-    "anti-defensive-writing": {
-      "source": "github.com/Adkid-Zephyr/anti-defensive-writing-Skill/skills/anti-defensive-writing",
+    "research/figure-review": {
+      "source": "github.com/skymanbp/sci-paper/skills/figure-review",
       "type": "github-subdir",
-      "installed_at": "2026-11-07T00:38:56.885049948+08:00",
-      "repo_url": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git",
-      "subdir": "skills/anti-defensive-writing",
-      "version": "e65bd9d",
-      "tree_hash": "0e7623ff85f18dee835d0bffd87e6d5bad796b10",
-      "commit": "82d31402caa0db1790026824399044538483171b",
+      "group": "research",
+      "installed_at": "2026-09-22T02:04:25.010780892+08:00",
+      "repo_url": "https://github.com/skymanbp/sci-paper.git",
+      "subdir": "skills/figure-review",
+      "version": "6107991",
+      "tree_hash": "d30a1d3c869cb328372004048730ed5c0157f869",
+      "commit": "61079914d4757750be106b858ef578aa00e4020a",
       "file_hashes": {
-        "SKILL.md": "sha256:6f072e66f6adf813bc1b4291754f2bc07ed4e65a398359844e97bfa215a1c28e"
-      }
-    },
-    "anti-defensive-writing-en": {
-      "source": "github.com/Adkid-Zephyr/anti-defensive-writing-Skill/skills/anti-defensive-writing-en",
-      "type": "github-subdir",
-      "installed_at": "2026-11-07T00:38:56.895138057+08:00",
-      "repo_url": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git",
-      "subdir": "skills/anti-defensive-writing-en",
-      "version": "e65bd9d",
-      "tree_hash": "e745cbf6996fb6c0df31984b7291edaf62b3313a",
-      "commit": "82d31402caa0db1790026824399044538483171b",
-      "file_hashes": {
-        "SKILL.md": "sha256:49705a92677d06b1be9f78be5be4f966b1d30c4ed72a3b97c86a973d06683b9b"
-      }
-    },
-    "find-skills": {
-      "source": "https://github.com/vercel-labs/skills.git/skills/find-skills",
-      "type": "github-subdir",
-      "installed_at": "2026-07-18T14:49:07.588198678+08:00",
-      "repo_url": "https://github.com/vercel-labs/skills.git",
-      "subdir": "skills/find-skills",
-      "version": "af86024",
-      "tree_hash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "file_hashes": {
-        "SKILL.md": "sha256:c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
-      }
-    },
-    "impeccable": {
-      "source": "https://github.com/pbakaus/impeccable.git/.agents/skills/impeccable",
-      "type": "github-subdir",
-      "installed_at": "2026-11-16T17:10:26.774578527+08:00",
-      "repo_url": "https://github.com/pbakaus/impeccable.git",
-      "subdir": ".agents/skills/impeccable",
-      "version": "d41d986",
-      "tree_hash": "8a24d1965ce33f4b519907bf98c9aaa323fffcb6",
-      "commit": "d41d9860b0094dcb68030657da63461212835aaa",
-      "file_hashes": {
-        "SKILL.md": "sha256:12d15997482e6d0734c5f2dcc4f62cea7bcba19953940214cffa5c6a7758aa93",
-        "agents/impeccable_asset_producer.toml": "sha256:4dbdb0cfdc2466961da6b22d200f3ec7bf8bb47c27448a2e6e3c03cdbf589831",
-        "agents/impeccable_documenter.toml": "sha256:4df1e09feae14414edb13c7c49b19b11861dbacba16426e93a828f700dfbada5",
-        "agents/impeccable_finish_reviewer.toml": "sha256:992a2f0308e5c33ec614a34fd50035ba078e43f9e0a018247f62e6b845b321a1",
-        "agents/impeccable_manual_edit_applier.toml": "sha256:4b01f4eb8a49fb00bc88248735c3b5442beb1791ec71d98e6d203f268a24010b",
-        "agents/impeccable_motion_reviewer.toml": "sha256:0067e7d3c4f52e8ff51ec94b960e2bed3917facdefee1ff91a4f1471fbd158b8",
-        "agents/openai.yaml": "sha256:ce9967ad70f99cf04456f3347c266723c2fbbb600267d10a822b7cd20562c321",
-        "reference/adapt.md": "sha256:fa68e46b9d163923717da6b3826782ded4a4d32434553994b5dd10bdf08d7399",
-        "reference/adapt.native.md": "sha256:2455a2613e1fa29b986521c73cbad9424ccda70ef6cbe505779dbca5e16272a2",
-        "reference/android.md": "sha256:43780abcf10ac12a569d98001ae38af2b337727a0f7ce66268246ac1d54b5d34",
-        "reference/animate.md": "sha256:d314f507b836dcc0b71d8080f0a0677af3f45bf732dbcb06f398b76cdf15fe29",
-        "reference/audit.md": "sha256:c1cc198c61bf4cc32416210f490e9245ecf58d57c17d4a0659f79da0f6ffac2b",
-        "reference/audit.native.md": "sha256:6cc2f43ba8f8642292b59093c54d53fa5c45cd6813773dc5a08ed527dbd91346",
-        "reference/bolder.md": "sha256:05b78fb0595e4d5afbf5f17470c84e89cf82f205fea3a6e9b6d8d779b7c4aab1",
-        "reference/clarify.md": "sha256:173dd66abe65633910dcb04a51f40d6ff2a793f87088f022a02fc4cad24dd133",
-        "reference/colorize.md": "sha256:bc5f71f1129d0f2c310d913d07c8dc609a1d25644121bd78c308f42d52a0b9e9",
-        "reference/component-review.md": "sha256:10489e5265e49a4ef2737cd0e674c149ed41e1f703efe922e53ea3c91e833427",
-        "reference/craft-floor.md": "sha256:808a50e0e6c74617a07b0eaf7fd80f58d8e48a13f48e47c658c7534b1724e5c2",
-        "reference/craft.md": "sha256:9205e222bc6565b37fb504ceec93233c2d2a456802b69d16e6b1c44723907c4c",
-        "reference/critique-rubric.md": "sha256:ba070404e3f61c62b40c25a5d096b803825408de12a0fbb559b1587c89692866",
-        "reference/critique.md": "sha256:945c46add59c1519b137263b1dc7b68d631f65f4e48c6bac1a944499dbbbdb42",
-        "reference/degraded/asset-producer.md": "sha256:cf726ce0c7dd1005078fbf560745d4114afe363319648cc9de42d1536370d117",
-        "reference/degraded/documenter.md": "sha256:5a175082e1357b20cbf25c965e18b520700aa441d9fdb76757cc43fc590b9305",
-        "reference/degraded/finish-reviewer.md": "sha256:cb47276e5195f65b42c54b693f8f9b2078f93b6aa55a301ada797790df2bf37b",
-        "reference/degraded/manual-edit-applier.md": "sha256:357b19acc7ef688c337a4f020633a49db23c84620b13636f9ff20d3ab934df1a",
-        "reference/degraded/motion-reviewer.md": "sha256:363003cd992724abdec08c30d54e79e33829d1938b5f875a7770be98d15e043f",
-        "reference/delight.md": "sha256:098a891028ce59c212b747d3c70468dd750aff7053a703d1336045ed31e0da7c",
-        "reference/distill.md": "sha256:dcf3b5ccf15d5d048114291129685faf9639d15f4def15ab0a68e4acdc1ef94a",
-        "reference/doctor.md": "sha256:33aff200de6f76a74b333d7ae4f7d2f4fc2a0da4c1a57264567d88eb8f33b52b",
-        "reference/document.md": "sha256:226b55902f9404a8862090f9f273e699a6088fb87dd034600bf0850dbc06ea5a",
-        "reference/extract.md": "sha256:5477ae97189e5c1236cee71a25a5ae50014429a5a2e6da28355c8021a6cdeddd",
-        "reference/foundations.md": "sha256:0d39efab1603887e258c982cc979861e8dcf25b306d2fa74bd4c847886b41d56",
-        "reference/generate.md": "sha256:11385badfb532196cec249e73bac2b7f58ada033ed8c4b02b9f0d64ddb46f0dc",
-        "reference/harden.md": "sha256:4167eb7fc456cdfe09ff0ac2dbcb5e59cee57e590137aab6cc8ec08aafb6d775",
-        "reference/hooks.md": "sha256:6e4baca40d38a3829b5140b6f21c7cd30610c2ee11336966d758017fe94899f6",
-        "reference/init.md": "sha256:c2826a6369f86a325e84edb324021753fa8331b86f22a23c884b0b36b7a15488",
-        "reference/ios.md": "sha256:40c87038b5f75147a5952a96237acf312a327bf70c1bcd8e0a5f064625ae9668",
-        "reference/layout.md": "sha256:0bc7d7971b3edf2acd0580e847458dc6d84129d90715b452799ace3bed815c7c",
-        "reference/live-setup.md": "sha256:1b4178820b9ffe559cde6e3d63ac8a0cbab1e8aeb72e9ef4c6ef69e41aab436d",
-        "reference/live.md": "sha256:bd9443e8ac4dfdefe17f7e5cd8402fbb7de42e89308783636fc40643de1f130c",
-        "reference/mode-operate.md": "sha256:7a52dd7a94ee75f6ae89542c86a1b6e1d306812b16e0d9dbf12d4acad44d148b",
-        "reference/mode-persuade.md": "sha256:21e78c8a77badb3f83290cd4577ed3b24bd4dd3b57136d7da75733d4f3ee9ac0",
-        "reference/mode-read.md": "sha256:a569989e6a3d6453b4c45e9474e162a15cc54e11732ac6baa7990a6e7cccc0b5",
-        "reference/new-work-comp.md": "sha256:4994bf8c6a74c623aeddd8b540e6278ffba5a35b6229d25fd4525aee30a29e1e",
-        "reference/new-work-world.md": "sha256:a0ca7486961f8154141c0382474f47b57d93a2c98a063ececdd6de72c4de946f",
-        "reference/new-work.md": "sha256:e4df7aae0564c28d7fe7d43332b8b5462e6903a6e20a65e910d9be28116c25e3",
-        "reference/onboard.md": "sha256:fde093391d5b8ce6a68c99c60be993f14486ec6be0bc12415fdc93b39c56c192",
-        "reference/operate.md": "sha256:a9d2203acd45ca33a13d5c68b02b23ed512425ac15f0e8438318ed124b43729d",
-        "reference/optimize.md": "sha256:092c85e5a644e6e528aaff0f341ee1ed57e012c195162fef0a5fc97605f9bb73",
-        "reference/overdrive.md": "sha256:ad0465df104431974d2cca39a910c84c72afad3addb1ddd4c8bf418dffdb653c",
-        "reference/polish.md": "sha256:81666fc7f783b4e3514db6554e713dc0479bd9cdedb06e93d15f8b579aae869a",
-        "reference/quieter.md": "sha256:e3bfcb08302cf14347f2a09de6460b1ec8df12dbf2c7d8474bede9a159298c3a",
-        "reference/region-map.md": "sha256:778cedc9199b407d3e23fa1041e38d548b00b1101a33517aa2a2eb299f9d0edc",
-        "reference/routing.md": "sha256:77ae09542fbc10aa4e8b119d6fd19359908a47c13c30068d6a150bfdb50e3e10",
-        "reference/shape.md": "sha256:a55f016c046cb6a27c55bd7f346375aeb506a755c4fbca19a5f92dbd42309c23",
-        "reference/typeset.md": "sha256:f943b43e009cedb13e97ab3c44049950b905b36b4325cfefc2155ea810d1b626",
-        "reference/visualize.md": "sha256:4a32d4f3eb29db217c210135680896f3e26907b2a9d53cc0126279116520af80",
-        "scripts/VERSION": "sha256:19408c72bbb91a1f1e134b12c4366af698302c129d3a789800be552c92e77dc7",
-        "scripts/command-metadata.json": "sha256:c6dcbeed7f13152205ca022c8f24d08683770835083f0a7325261c1c2d5f215c",
-        "scripts/data/font-index-failures.json": "sha256:835f19a0a3812f3652dd6979a2ce5597f654fd01f26e1b420b92d5f42b997ce4",
-        "scripts/data/font-index.json": "sha256:47edbdfaf27073c47033d1ac7dfee881be49e2dcbda7671d1157300481dde6da",
-        "scripts/engine-checksums.txt": "sha256:fef1eacc1167f48a5a958376f55067353cc813643b4dbc67426e1de9a0847fd1",
-        "scripts/impeccable": "sha256:9a82c1d8a5fc34b0edb3040cf25098c7c5a662e703118e99f96bacd543ed6d68",
-        "scripts/impeccable.cmd": "sha256:34ce99f691c2380e27108915fe921e3c716bbe532d7a7cfce3b7f0d5c68dccdd",
-        "scripts/live-browser-dom.js": "sha256:4b379aff87ce0f485008a2b6a0dc711d00a869f5cf0ec2459279d6364fbf0c9e",
-        "scripts/live-browser-ignores.js": "sha256:ba8905ab865fde5162e34fc17eb80eba26cc990b319b14a6eed6ca89fd491897",
-        "scripts/live-browser-session.js": "sha256:e042339a54d4521fc47555b602013ed5b51410ec9d7d8878d99a526f5f237f68",
-        "scripts/live-browser.js": "sha256:718d8cef65b92222219a45ffd024230ffad7273ff368f80e41e9f4d56d3cbd96",
-        "scripts/modern-screenshot.umd.js": "sha256:bb36665889124a0b6e15f16045265737449c3bdcf2712cdb08af3cfa01563e2b"
+        "SKILL.md": "sha256:4353b759193df8804297c087f0e947a0050c956f37b9fabe7c57bbfe3e5e7b4e"
       }
     },
     "research/gse-data": {
@@ -281,62 +176,86 @@
       "group": "research",
       "installed_at": "2026-09-08T01:11:22.470335268+08:00",
       "file_hashes": {
-        "SKILL.md": "sha256:c3aecd79c4951936c0e919a1a2838e5374c0a66cb299bd5c7d2c32ba2ca5ce7c",
+        "SKILL.md": "sha256:ba3a0a46243a035e36eaf024049265a82ff4f909cec63d4c488b4d77232b7b90",
         "agents/openai.yaml": "sha256:0a82103f8fd3e2f2288da993af5c4ef9889d6b7b4e937872794487aa4bdacf49",
         "references/brca-hrd-signature-map.md": "sha256:e1e10b468dc65526c1519936ed9b033c0958753a641526c941e865c3df051f5c",
         "scripts/audit_public_data_registry.py": "sha256:ded5f2d1aa1d5d73094d85762fe5c871a7c4dcde01134929d96c069018707847"
       }
     },
-    "skillshare": {
-      "source": "github.com/runkids/skillshare/skills/skillshare",
+    "tooling/find-skills": {
+      "source": "https://github.com/vercel-labs/skills.git/skills/find-skills",
       "type": "github-subdir",
-      "installed_at": "2026-11-16T17:03:54.357324338+08:00",
-      "repo_url": "https://github.com/runkids/skillshare.git",
-      "subdir": "skills/skillshare",
-      "version": "5a6873e",
-      "tree_hash": "7b9502a8f7a44dcfd7df04bdaa4dc272033a7992",
-      "commit": "5a6873ec967477c5d4b6a3045de8074ec1e54e09",
+      "group": "tooling",
+      "installed_at": "2026-07-18T14:49:07.588198678+08:00",
+      "repo_url": "https://github.com/vercel-labs/skills.git",
+      "subdir": "skills/find-skills",
+      "version": "777599e",
+      "tree_hash": "76a98a285cb0434f3d39e1a873823556330e398b",
       "file_hashes": {
-        "SKILL.md": "sha256:e8e4e3def1eced4b4b349f642bb76d9850650dcce26461c17eba03e64b868aee",
-        "references/TROUBLESHOOTING.md": "sha256:6964001f3f1fcbaadf0daae7478724ffd12196c20c7b3762876385670660cd99",
-        "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
-        "references/audit.md": "sha256:d2050d8d33c0829836bd9b37e68660a9b57163dec6cfefac13f5d1cb14025814",
-        "references/backup.md": "sha256:d794b66b18120cfaae0dcb3773031a08426895fd618d02393337a1eb57f98f6f",
-        "references/extras.md": "sha256:0845bb01f48b1ee6c91eee756319e301b224cec0f944b90dbee370934d0dbb57",
-        "references/hooks.md": "sha256:8b86c9eb41e5f4b9d7036d2ddec4b364f59f496b211098bbbd11cd937370fe92",
-        "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:fdd11af011c9a6327495dfbdc49e18a99758edeed578d2c00a28d00ff45c0974",
-        "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
-        "references/mcp.md": "sha256:5c1fab1311aba64e133b23ff5fd321015a49a3a23dd30946c18135e471ef4818",
-        "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
-        "references/native-agents.md": "sha256:ad4696441bf8bb2b8bac327e9a409c637fa994b6e6ba92f3d7112ee0d71006e0",
-        "references/plugins.md": "sha256:cb7f6a4fed0097206df5b5db30e9ea97a6c9dda794874849c43e9bb2ffd4b9af",
-        "references/status.md": "sha256:a63b2935f280f47dbdcd790c97149173f913710319d61d3e0cbf911e9528ee8b",
-        "references/sync.md": "sha256:aa2740ae9f92181e318f077ae85250cc8041914dfea67123975de30730276511",
-        "references/targets.md": "sha256:336a1e874696111c27102f07d9c0f5299d0856fc47707f49c4d355383c12f822",
-        "references/trash.md": "sha256:e53ddc74ccf633d1c67481e616df584542dd882bac3a10e0857459628322f219",
-        "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
+        "SKILL.md": "sha256:c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
       }
     },
-    "test-audit": {
-      "source": "https://github.com/garrytan/gstack.git/test-audit",
+    "tooling/skillshare": {
+      "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-11-16T17:10:13.381484527+08:00",
-      "repo_url": "https://github.com/garrytan/gstack.git",
-      "subdir": "test-audit",
-      "version": "a15a0de",
-      "tree_hash": "d60d73895edc582920a8f3499b942a467f293e71",
-      "commit": "a15a0de7b1b2098ec59d158c90275adb75d7812b",
+      "installed_at": "2026-12-11T00:55:22.675944681+08:00",
+      "repo_url": "https://github.com/runkids/skillshare.git",
+      "subdir": "skills/skillshare",
+      "version": "9d9d92e",
+      "tree_hash": "f44770d615f532cc50abf493b6b7b0a6ba555895",
+      "commit": "9d9d92e42e5c561fff26f2fa89c9954fdb8458ac",
       "file_hashes": {
-        "SKILL.md": "sha256:b0fc053f91587299592aae3854af4a6986c55fde81b60a959a6bd78faef6bdd1",
-        "SKILL.md.tmpl": "sha256:c2571ce79bb689b0eae34d7446755324d67536b082fe4c5301d8d30860ec2f25",
-        "sections/preamble.md": "sha256:0ae38b66b581646bbe28fd24daa2886b2025aa783382c03799eca2b1fb3133d2"
+        "SKILL.md": "sha256:37208a6d4f74a7eb148fea3013bb2c808e72d9ee75432307fb93dae2618f82b2",
+        "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
+        "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
+        "references/audit.md": "sha256:ccd919883c202be50105160d47f9b9d0c5b09a0b0b75de305e291688be071782",
+        "references/backup.md": "sha256:38147eb71afb6563f05122aa84d123fe6c4cb751e825ab4d4e92e378b6cfb85b",
+        "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
+        "references/hooks.md": "sha256:097a3ff6cd3af76f0f175438639e17336af5b47d92fd33b3e6421dfb7e9f620f",
+        "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
+        "references/install.md": "sha256:639943cdf118d7d17713e48f2e8f81a8185727ab7cf27187d19e5e02319ae760",
+        "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
+        "references/mcp.md": "sha256:2797a07f52c769bc3f69aa98fa3498b8dfd284dce7142b5d86093a8ed40e0b94",
+        "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
+        "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
+        "references/plugins.md": "sha256:c021cd252cb534078cc655387282ef371e350ed4a8a2f8e4ac823eb89a118113",
+        "references/status.md": "sha256:e0bfb6459e72100af793d220a2672ebeaeca766b31c798f5ae0447e3666216d3",
+        "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
+        "references/targets.md": "sha256:375f8d9ab58279c3895ec82e5378b54d46a469c73d8c5f5e61f04bee9b8f8346",
+        "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
+        "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
+      },
+      "group": "tooling"
+    },
+    "writing/anti-defensive-writing": {
+      "source": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill/skills/anti-defensive-writing",
+      "type": "github-subdir",
+      "group": "writing",
+      "branch": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
+      "installed_at": "2026-11-19T12:16:13.197878163+08:00",
+      "repo_url": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git",
+      "subdir": "skills/anti-defensive-writing",
+      "version": "e65bd9d",
+      "tree_hash": "0e7623ff85f18dee835d0bffd87e6d5bad796b10",
+      "commit": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
+      "file_hashes": {
+        "SKILL.md": "sha256:6f072e66f6adf813bc1b4291754f2bc07ed4e65a398359844e97bfa215a1c28e"
+      }
+    },
+    "writing/anti-defensive-writing-en": {
+      "source": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill/skills/anti-defensive-writing-en",
+      "type": "github-subdir",
+      "group": "writing",
+      "branch": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
+      "installed_at": "2026-11-19T12:16:13.450578787+08:00",
+      "repo_url": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git",
+      "subdir": "skills/anti-defensive-writing-en",
+      "version": "e65bd9d",
+      "tree_hash": "e745cbf6996fb6c0df31984b7291edaf62b3313a",
+      "commit": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
+      "file_hashes": {
+        "SKILL.md": "sha256:49705a92677d06b1be9f78be5be4f966b1d30c4ed72a3b97c86a973d06683b9b"
       }
     }
-  },
-  "audit_accepted": {
-    "impeccable": [
-      "23ee0f7afe69874555a5bb05bdda11c4b06f7fe79bfdf38c6097bc7e14cbc970"
-    ]
   }
 }
