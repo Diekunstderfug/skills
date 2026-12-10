@@ -11,8 +11,6 @@ description: >-
   that is cohesion-locality. Do not use for ordinary bug fixes,
   formatting, naming-only cleanup, or local edits that do not affect
   structure.
-metadata:
-  targets: [claude, cursor, codex, agents, antigravity]
 ---
 
 # Modularity Review

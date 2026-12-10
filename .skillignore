@@ -1,11 +1,2 @@
 # Skills are grouped by purpose and remain discoverable.
 # Add only explicitly retired or disabled skills here.
-
-# gstack cone-mode sparse checkout includes root SKILL.md; keep only test-audit.
-development/_test-audit
-!development/_test-audit/test-audit
-
-# anthropics/skills collection: keep only docx and pdf active.
-documents/_anthropic-skills/skills/*
-!documents/_anthropic-skills/skills/docx
-!documents/_anthropic-skills/skills/pdf

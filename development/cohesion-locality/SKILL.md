@@ -11,8 +11,6 @@ description: >-
   and dependency review belong to modularity-review. Skip routine local edits
   that do not involve a responsibility or ownership choice—including executing
   an extraction, split, or move the user has already decided.
-metadata:
-  targets: [claude, cursor, codex, agents, antigravity]
 ---
 
 # Cohesion and Locality

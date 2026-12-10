@@ -2,8 +2,6 @@
 name: module-structure
 description: Module-structure entrypoint (invoke manually). Use when deciding whether to split/merge modules or where logic should live, or when reviewing messy structure — shallow layers, error leakage, over-abstraction. Routes between cohesion-locality (boundary/ownership decisions) and modularity-review (structure review & design).
 disable-model-invocation: true
-metadata:
-  targets: [claude, cursor, codex, agents, antigravity]
 ---
 
 # Module Structure

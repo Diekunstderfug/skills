@@ -4,19 +4,15 @@
 
 ## 技能分类与使用
 
-按用途分类存放；具体调用由客户端根据任务和技能描述选择。各客户端的分发范围遵循 Skillshare targets 配置，技能自身的工具适用范围保持不变。
+本仓库仅维护**自研与本地魔改**的 skills，按用途分类存放；纯第三方上游技能统一由 `npx skills` 管理，不纳入本仓库。各客户端的分发范围统一由 Skillshare `config.yaml` 控制。
 
-- `development/`：`cohesion-locality`、`modularity-review`、`module-structure`、`sync-project-docs`、[repo-atlas](development/repo-atlas/SKILL.md)，以及 `--track` 跟踪的上游 `test-audit`
-- `frontend/`：`--track` 跟踪的上游 `impeccable`、`modern-web-guidance`
-- `research/`：`gse-data`、`tcga-gdc-data`、`systematic-search-strategy`、`paper-lookup`、`literature-review`、`figure-review`、`research-project-rules`、`same-method-new-cohort`、`research-log-maintainer`、`parallel-bioinformatics-development`，以及 `--track` 跟踪的上游 `scientific-visualization`
-- `documents/`：`--track` 跟踪的上游 `docx`、`pdf`（其余同仓技能在 `.skillignore` 中停用）
-- `writing/`：`--track` 跟踪的上游 `anti-defensive-writing`（中文）和 `anti-defensive-writing-en`（英文）
+- `development/`：`cohesion-locality`、`modularity-review`、`module-structure`、`sync-project-docs`、[repo-atlas](development/repo-atlas/SKILL.md)
+- `research/`：`gse-data`、`tcga-gdc-data`、`systematic-search-strategy`、`paper-lookup`、`literature-review`、`figure-review`、`research-project-rules`、`same-method-new-cohort`、`research-log-maintainer`、`parallel-bioinformatics-development`
 - `knowledge/`：`wiki-maintenance`、`youdaonote-llm-wiki`
-- `tooling/`：`--track` 跟踪的上游 `find-skills`；内置 `skillshare` 技能通过 `.gitignore` 忽略 `/skillshare/`，由本机 `skillshare upgrade` 维护
 
 文献检索相关技能同属 `research/`：[systematic-search-strategy](research/systematic-search-strategy/SKILL.md) 负责 MeSH、关键词树、检索式与进度记录；[paper-lookup](research/paper-lookup/SKILL.md) 提供学术数据库调用方法；[literature-review](research/literature-review/SKILL.md) 负责综述流程与证据综合。
 
-源目录保留分类；纯外部上游技能使用 `skillshare install ... --track` 稀疏检出（实体文件由 `.gitignore` 受管块忽略，声明保存在 `.metadata.json`，新机器拉取仓库后执行 `skillshare install -g` 与 `skillshare upgrade --skill` 即可复原）。`merge` + `target_naming: standard` 同步后目标目录使用技能短名软链接；仅明确停用的技能进入 `.skillignore`。插件及客户端内置技能继续由各自系统管理。
+源目录保留分类；`merge` + `target_naming: standard` 同步后目标目录使用技能短名软链接。内置 `skillshare` 技能在 `.gitignore` 中忽略 `/skillshare/`，由本机 `skillshare upgrade --skill` 独立维护。插件及客户端内置技能继续由各自系统管理。
 
 ## Paper Lookup
 
