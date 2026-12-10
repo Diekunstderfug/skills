@@ -1,104 +1,35 @@
 {
   "version": 1,
   "entries": {
-    "documents/docx": {
-      "source": "https://github.com/anthropics/skills.git/skills/docx",
-      "type": "github-subdir",
-      "group": "documents",
-      "installed_at": "2026-12-05T02:23:01.408180888+08:00",
-      "repo_url": "https://github.com/anthropics/skills.git",
-      "subdir": "skills/docx",
-      "version": "c82f95b",
-      "tree_hash": "1ee48004300dcd1b30aa2aec2246c0b4f54c5f89",
-      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-      "file_hashes": {
-        "LICENSE.txt": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
-        "SKILL.md": "sha256:895d5aa6c4cd98e4aed4c995d846f056f3549086e79bcd6617afea6014f82288",
-        "scripts/__init__.py": "sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-        "scripts/accept_changes.py": "sha256:0c991d2bc7304a1248e9f3bf9b1498f0b6e76641fc457e7cbd73c99b4eef3a74",
-        "scripts/comment.py": "sha256:37d116e5f56bb142b208c6c6a4bbcf960495abf470ddb7c6675ccfac864ba3d7",
-        "scripts/merge_runs.py": "sha256:3ab367fd7fba4647943d0aa5e65203b15458551410f5ffc821d902616a4b9f40",
-        "scripts/office/soffice.py": "sha256:bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7",
-        "scripts/office/validate.py": "sha256:8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313",
-        "scripts/office/helpers/__init__.py": "sha256:5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b",
-        "scripts/office/helpers/pptx_chart.py": "sha256:aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda",
-        "scripts/office/helpers/pptx_slide.py": "sha256:06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d",
-        "scripts/office/helpers/pptx_theme.py": "sha256:ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd": "sha256:41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd": "sha256:3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd": "sha256:29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd": "sha256:5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd": "sha256:5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd": "sha256:5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd": "sha256:b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd": "sha256:bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd": "sha256:d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd": "sha256:3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd": "sha256:0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd": "sha256:e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd": "sha256:0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd": "sha256:0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd": "sha256:9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd": "sha256:bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd": "sha256:7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd": "sha256:3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd": "sha256:12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd": "sha256:beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd": "sha256:f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd": "sha256:585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd": "sha256:133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd": "sha256:6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd": "sha256:475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd": "sha256:c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd",
-        "scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd": "sha256:a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2",
-        "scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd": "sha256:9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a",
-        "scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd": "sha256:451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8",
-        "scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd": "sha256:6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24",
-        "scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd": "sha256:f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26",
-        "scripts/office/schemas/mce/mc.xsd": "sha256:3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413",
-        "scripts/office/schemas/microsoft/wml-2010.xsd": "sha256:568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2",
-        "scripts/office/schemas/microsoft/wml-2012.xsd": "sha256:0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74",
-        "scripts/office/schemas/microsoft/wml-2018.xsd": "sha256:be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad",
-        "scripts/office/schemas/microsoft/wml-cex-2018.xsd": "sha256:fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081",
-        "scripts/office/schemas/microsoft/wml-cid-2016.xsd": "sha256:127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d",
-        "scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd": "sha256:842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604",
-        "scripts/office/schemas/microsoft/wml-symex-2015.xsd": "sha256:16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b",
-        "scripts/office/validators/__init__.py": "sha256:83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987",
-        "scripts/office/validators/base.py": "sha256:6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b",
-        "scripts/office/validators/docx.py": "sha256:7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2",
-        "scripts/office/validators/pptx.py": "sha256:3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7",
-        "scripts/office/validators/redlining.py": "sha256:f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a",
-        "scripts/templates/comments.xml": "sha256:a08ba83ee8790ac9e3dc61921f4988f19edd7e06ac09d6f1897a877c1581818d",
-        "scripts/templates/commentsExtended.xml": "sha256:544eeecfeceed4b468fff163cd9c366d33641c8b8ab691ce002576197846afe8",
-        "scripts/templates/commentsExtensible.xml": "sha256:bad10b3283e6ad6e7ef6d1ca5169683721ed690ee331282c65df04017e080631",
-        "scripts/templates/commentsIds.xml": "sha256:db20f9616e004ec42ef736e80c2384e45db0f8d1194d31dc8b37c7d6ecdd6420",
-        "scripts/templates/people.xml": "sha256:056f63aa1197fd8c9dda980c9f1b9ff016fd5fa4a462df8aec5f384f39d23e37"
-      }
+    "development/_test-audit": {
+      "source": "https://github.com/garrytan/gstack.git",
+      "tracked": true,
+      "group": "development",
+      "branch": "main"
     },
-    "documents/pdf": {
-      "source": "https://github.com/anthropics/skills.git/skills/pdf",
-      "type": "github-subdir",
+    "documents/_anthropic-skills": {
+      "source": "https://github.com/anthropics/skills.git",
+      "tracked": true,
       "group": "documents",
-      "installed_at": "2026-11-16T17:10:17.013215841+08:00",
-      "repo_url": "https://github.com/anthropics/skills.git",
-      "subdir": "skills/pdf",
-      "version": "1780c5e",
-      "tree_hash": "ff7f37394819e5fa311324f953e3c0053a12309d",
-      "commit": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
-      "file_hashes": {
-        "FORMS.md": "sha256:d5df5757e23634cd8a1a37e092af6c3b3b63afb3fd3ce86337fce9017cc3ee9f",
-        "LICENSE.txt": "sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
-        "REFERENCE.md": "sha256:07af9a8f59e77e88fe9b238a403348244f38a4771c54911c412716d8f88f0ea9",
-        "SKILL.md": "sha256:d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee",
-        "scripts/check_bounding_boxes.py": "sha256:0ced522402dd7b3c82a0be9518cf4e485fa9cc0467d7beab6ddb04cb36fcc3e1",
-        "scripts/check_fillable_fields.py": "sha256:1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8",
-        "scripts/convert_pdf_to_images.py": "sha256:7f58e292a67e18a8ff000d30bad2469389546731f7e8a698cc1d0aed001ea15d",
-        "scripts/create_validation_image.py": "sha256:8fa9fd7962c9f940045b81cf6b991e7c1057c1838e3f9cc6d305007a222ffebf",
-        "scripts/extract_form_field_info.py": "sha256:bb235b36f497bbb1c7c6821cecf527bbba7213520de11219da99f7b13a38c109",
-        "scripts/extract_form_structure.py": "sha256:6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5",
-        "scripts/fill_fillable_fields.py": "sha256:d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5",
-        "scripts/fill_pdf_form_with_annotations.py": "sha256:8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd"
-      }
+      "branch": "main"
+    },
+    "frontend/_impeccable": {
+      "source": "https://github.com/pbakaus/impeccable.git",
+      "tracked": true,
+      "group": "frontend",
+      "branch": "main"
+    },
+    "frontend/_modern-web-guidance": {
+      "source": "https://github.com/GoogleChrome/modern-web-guidance.git",
+      "tracked": true,
+      "group": "frontend",
+      "branch": "main"
+    },
+    "research/_scientific-visualization": {
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
+      "tracked": true,
+      "group": "research",
+      "branch": "main"
     },
     "research/figure-review": {
       "source": "github.com/skymanbp/sci-paper/skills/figure-review",
@@ -140,36 +71,6 @@
         "agents/openai.yaml": "sha256:9a92d4906c8063e2b3374622801415c60d7ddc9ebfefb09717655deaf790602c"
       }
     },
-    "research/scientific-visualization": {
-      "source": "https://github.com/K-Dense-AI/scientific-agent-skills.git/skills/scientific-visualization",
-      "type": "github-subdir",
-      "group": "research",
-      "installed_at": "2026-10-08T16:07:48.693662976+08:00",
-      "repo_url": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
-      "subdir": "skills/scientific-visualization",
-      "version": "2d2065f",
-      "tree_hash": "292eaa2adb46c1ee678f090efec7780c50b91419",
-      "file_hashes": {
-        "SKILL.md": "sha256:8cbde7cdc10d959cf72cfd08335cc8ce996247eee6ebdb900eb64a4cb0ff34a3",
-        "assets/color_palettes.py": "sha256:98ee4aa4b9bbb010996d55144ea6bf45a0ab294009b9bb0ef6d9c5ec9fed5154",
-        "assets/nature.mplstyle": "sha256:f37a361cdda8846da0794fd879cc8173402094f110239d57e0227fdd8299a4f6",
-        "assets/presentation.mplstyle": "sha256:d0e5a768e5965aa3893b12c0f7decd4c3b09502044391a840ebdee37dfea44da",
-        "assets/publication.mplstyle": "sha256:eba3001f346649a9e41d9ac1d56101abbae10aefecdad3be9530f4c9cd9269b3",
-        "assets/publisher_profiles.json": "sha256:1e1b1b5a4e0e3dfc57877f2abf1e96888fe6b65617234b078f193b8f76e0ebe9",
-        "references/color_palettes.md": "sha256:c9b6a596dd1dd1e08050fdcbb304a0268ee515bce2120a9bbd3fba31cd7fa119",
-        "references/journal_requirements.md": "sha256:f7c4b6660eb70f7c5778d13908409e1dc690f00e3dfc8314f430feb89781740c",
-        "references/matplotlib_examples.md": "sha256:74fd5977ce57b09b476285309559bbcbe3b1748943b719844b28a6b61378c041",
-        "references/publication_guidelines.md": "sha256:5f70c6b22dbb5e0fae18b0f1197b8794896bf7afc059874bcf7afbd5aa86bbe5",
-        "references/sources.md": "sha256:3ff34759c0fed3baf33286a8005fd81f0c3466a554c8b0d45f43ad30b1e5b505",
-        "scripts/_common.py": "sha256:e4eea2c2e5f5d8cfa544c6bed152cdb88a3d7c7952df99bcd74b45077fd6f707",
-        "scripts/export_plan.py": "sha256:c20962bf4c624b9939c80bd16815fc0a18fe2be285f0654a6a53704c663add0e",
-        "scripts/figure_export.py": "sha256:fe9c77878da61297ce55224b67282d128631deb628d930aa1929c9eb7330bf79",
-        "scripts/image_metadata.py": "sha256:45f79cefd99b8e5dabcbfd1a29b7346363f383411cc43540bf9f73e67fed634e",
-        "scripts/palette_audit.py": "sha256:3a90b3c9a4a39dde6a341dc3de7b99cd2bca4773c66564fc90cdc2706a5a8165",
-        "scripts/style_presets.py": "sha256:8413cfae7f2cbc4a5dd9d4301d74b051fd8eb0c7a4b3375ae59e1da91db3a985",
-        "scripts/style_preview.py": "sha256:ca14e714dc2fb32541ff80292db97b3acbac074a65c4f2fb290f38354f880ba7"
-      }
-    },
     "research/tcga-gdc-data": {
       "source": "/root/.codex/skills/tcga-gdc-data",
       "type": "local",
@@ -182,80 +83,22 @@
         "scripts/audit_public_data_registry.py": "sha256:ded5f2d1aa1d5d73094d85762fe5c871a7c4dcde01134929d96c069018707847"
       }
     },
-    "tooling/find-skills": {
-      "source": "https://github.com/vercel-labs/skills.git/skills/find-skills",
-      "type": "github-subdir",
+    "tooling/_find-skills": {
+      "source": "https://github.com/vercel-labs/skills.git",
+      "tracked": true,
       "group": "tooling",
-      "installed_at": "2026-07-18T14:49:07.588198678+08:00",
-      "repo_url": "https://github.com/vercel-labs/skills.git",
-      "subdir": "skills/find-skills",
-      "version": "777599e",
-      "tree_hash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "file_hashes": {
-        "SKILL.md": "sha256:c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f"
-      }
+      "branch": "main"
     },
-    "tooling/skillshare": {
-      "source": "github.com/runkids/skillshare/skills/skillshare",
-      "type": "github-subdir",
-      "installed_at": "2026-12-11T00:55:22.675944681+08:00",
-      "repo_url": "https://github.com/runkids/skillshare.git",
-      "subdir": "skills/skillshare",
-      "version": "9d9d92e",
-      "tree_hash": "f44770d615f532cc50abf493b6b7b0a6ba555895",
-      "commit": "9d9d92e42e5c561fff26f2fa89c9954fdb8458ac",
-      "file_hashes": {
-        "SKILL.md": "sha256:37208a6d4f74a7eb148fea3013bb2c808e72d9ee75432307fb93dae2618f82b2",
-        "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
-        "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
-        "references/audit.md": "sha256:ccd919883c202be50105160d47f9b9d0c5b09a0b0b75de305e291688be071782",
-        "references/backup.md": "sha256:38147eb71afb6563f05122aa84d123fe6c4cb751e825ab4d4e92e378b6cfb85b",
-        "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
-        "references/hooks.md": "sha256:097a3ff6cd3af76f0f175438639e17336af5b47d92fd33b3e6421dfb7e9f620f",
-        "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:639943cdf118d7d17713e48f2e8f81a8185727ab7cf27187d19e5e02319ae760",
-        "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
-        "references/mcp.md": "sha256:2797a07f52c769bc3f69aa98fa3498b8dfd284dce7142b5d86093a8ed40e0b94",
-        "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
-        "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
-        "references/plugins.md": "sha256:c021cd252cb534078cc655387282ef371e350ed4a8a2f8e4ac823eb89a118113",
-        "references/status.md": "sha256:e0bfb6459e72100af793d220a2672ebeaeca766b31c798f5ae0447e3666216d3",
-        "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
-        "references/targets.md": "sha256:375f8d9ab58279c3895ec82e5378b54d46a469c73d8c5f5e61f04bee9b8f8346",
-        "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
-        "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
-      },
-      "group": "tooling"
-    },
-    "writing/anti-defensive-writing": {
-      "source": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill/skills/anti-defensive-writing",
-      "type": "github-subdir",
+    "writing/_anti-defensive-writing": {
+      "source": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git",
+      "tracked": true,
       "group": "writing",
-      "branch": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
-      "installed_at": "2026-11-19T12:16:13.197878163+08:00",
-      "repo_url": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git",
-      "subdir": "skills/anti-defensive-writing",
-      "version": "e65bd9d",
-      "tree_hash": "0e7623ff85f18dee835d0bffd87e6d5bad796b10",
-      "commit": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
-      "file_hashes": {
-        "SKILL.md": "sha256:6f072e66f6adf813bc1b4291754f2bc07ed4e65a398359844e97bfa215a1c28e"
-      }
-    },
-    "writing/anti-defensive-writing-en": {
-      "source": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill/skills/anti-defensive-writing-en",
-      "type": "github-subdir",
-      "group": "writing",
-      "branch": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
-      "installed_at": "2026-11-19T12:16:13.450578787+08:00",
-      "repo_url": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill.git",
-      "subdir": "skills/anti-defensive-writing-en",
-      "version": "e65bd9d",
-      "tree_hash": "e745cbf6996fb6c0df31984b7291edaf62b3313a",
-      "commit": "e65bd9d8bf8ed8b9af809e5aff8237d76370876d",
-      "file_hashes": {
-        "SKILL.md": "sha256:49705a92677d06b1be9f78be5be4f966b1d30c4ed72a3b97c86a973d06683b9b"
-      }
+      "branch": "main"
     }
+  },
+  "audit_accepted": {
+    "development/_test-audit": [
+      "551bfd3c1979bb69606ede782dd21cedb0c758d5e9ad415082a6992578fe92a3"
+    ]
   }
 }
