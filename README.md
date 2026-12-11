@@ -6,7 +6,7 @@
 
 本仓库仅维护**自研与本地魔改**的 skills，按用途分类存放；纯第三方上游技能统一由 `npx skills` 管理，不纳入本仓库。各客户端的分发范围统一由 Skillshare `config.yaml` 控制。
 
-- `development/`：`cohesion-locality`、`modularity-review`、`module-structure`、`sync-project-docs`、[repo-atlas](development/repo-atlas/SKILL.md)
+- `development/`：`cohesion-locality`、`modularity-review`、`module-structure`、`sync-project-docs`、[repo-atlas](development/repo-atlas/SKILL.md)、[remove-ai-slops](development/remove-ai-slops/SKILL.md)
 - `research/`：`gse-data`、`tcga-gdc-data`、`systematic-search-strategy`、`paper-lookup`、`literature-review`、`figure-review`、`research-project-rules`、`same-method-new-cohort`、`research-log-maintainer`、`parallel-bioinformatics-development`
 - `knowledge/`：`wiki-maintenance`、`youdaonote-llm-wiki`
 
